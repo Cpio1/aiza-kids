@@ -24,7 +24,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     document.title =
       lang === "kk"
         ? "ЖМ «Айза» бөбекжай-балабақшасы — Саймасай ауылы"
-        : "ЧУ «Ясли-сад „Айза“» — село Саймасай";
+        : "ЧУ Ясли-сад «Айза» — село Саймасай";
   }, [lang]);
 
   const setLang = useCallback((l: Lang) => {

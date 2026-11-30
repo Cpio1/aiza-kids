@@ -20,7 +20,7 @@ export default function Page() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ChildCare",
-    name: "ЧУ «Ясли-сад „Айза“»",
+    name: "ЧУ Ясли-сад «Айза»",
     alternateName: "ЖМ «Айза» бөбекжай-балабақшасы",
     telephone: SITE.phones.map((p) => p.tel),
     address: {
