@@ -67,7 +67,7 @@ function LangSwitch({ size = "md" }: { size?: "md" | "lg" }) {
     { v: "ru", label: "РУС" },
   ];
   return (
-    <div role="group" aria-label={t.switchLang} className="flex rounded-full bg-sky/60 p-1 ring-1 ring-ink/5">
+    <div role="group" aria-label={t.switchLang} className="flex shrink-0 rounded-full bg-sky/60 p-1 ring-1 ring-ink/5">
       {opts.map((o) => (
         <button
           key={o.v}
@@ -94,16 +94,17 @@ function DesktopHeader({ logo }: { logo: string | null }) {
   return (
     <div className="mx-auto flex h-[var(--header-h)] max-w-[1240px] items-center gap-4 px-6 xl:px-8">
       <Logo logo={logo} />
-      <nav aria-label={t.mainNav} className="mx-auto">
-        <ul className="flex items-center gap-0.5 rounded-full bg-white/70 p-1 shadow-sm ring-1 ring-ink/5 xl:gap-1">
+      <nav aria-label={t.mainNav} className="mx-auto shrink-0">
+        {/* Все пункты — в одну строку: nowrap + shrink-0, одинаковые отступы, центр по вертикали */}
+        <ul className="flex items-center gap-0.5 rounded-full bg-white/70 p-1 shadow-sm ring-1 ring-ink/5">
           {NAV.map((n, i) => {
             const isActive = active === n.id;
             return (
-              <li key={n.id}>
+              <li key={n.id} className="shrink-0">
                 <a
                   href={`#${n.id}`}
                   aria-current={isActive ? "location" : undefined}
-                  className={`relative block rounded-full px-3 py-2 text-[14px] font-extrabold transition-colors xl:px-4 xl:text-[15px] ${
+                  className={`relative flex h-9 items-center whitespace-nowrap rounded-full px-3 text-[14px] font-extrabold leading-none transition-colors xl:h-10 xl:px-3.5 xl:text-[15px] ${
                     isActive ? "text-ink" : "text-ink-soft hover:text-ink"
                   }`}
                   style={isActive ? { background: `${NAV_COLORS[i]}55` } : undefined}
@@ -120,7 +121,7 @@ function DesktopHeader({ logo }: { logo: string | null }) {
         href={SITE.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
-        className="hidden items-center gap-2 rounded-full bg-wa px-4 py-2.5 text-sm font-extrabold text-white shadow-md shadow-wa/30 transition hover:bg-wa-dark xl:inline-flex"
+        className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-wa px-4 py-2.5 text-sm font-extrabold text-white shadow-md shadow-wa/30 transition hover:bg-wa-dark xl:inline-flex"
       >
         <WhatsAppIcon className="size-4" />
         WhatsApp
