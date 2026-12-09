@@ -52,6 +52,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="kk" className={nunito.variable} style={{ colorScheme: "only light" }}>
+      <head>
+        {/* Страховка, если основной CSS не загрузится: фото и видео не шире экрана (SVG ограничены атрибутами width/height).
+            Слой base — классы Tailwind (utilities) всё равно важнее. */}
+        <style>{`@layer base{img,video{max-width:100%;height:auto}}`}</style>
+      </head>
       <body className="font-sans">{children}</body>
     </html>
   );

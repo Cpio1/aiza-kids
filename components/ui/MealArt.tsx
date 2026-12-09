@@ -36,7 +36,7 @@ function Spoon({ x = 106 }: { x?: number }) {
 
 export function MealArt({ kind, className = "" }: { kind: MealKind; className?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 120 120" className={`pointer-events-none select-none ${className}`}>
+    <svg aria-hidden  viewBox="0 0 120 120" width="48" height="48" className={`pointer-events-none select-none ${className}`}>
       {kind === "breakfast" && (
         <>
           <Plate inner="#FFF6D6" />

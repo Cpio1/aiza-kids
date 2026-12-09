@@ -17,7 +17,7 @@ const TILTS = ["-rotate-[0.6deg]", "rotate-[0.5deg]", "rotate-0", "-rotate-[0.4d
 /** Стопка листочков со звёздочкой — иллюстрация к разделу. */
 function PaperStack({ className = "" }: { className?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 220 170" className={`pointer-events-none ${className}`}>
+    <svg aria-hidden  viewBox="0 0 220 170" width="48" height="37" className={`pointer-events-none ${className}`}>
       <rect x="40" y="26" width="120" height="132" rx="16" fill="#D9C8FA" transform="rotate(-10 100 92)" />
       <rect x="52" y="18" width="120" height="132" rx="16" fill="#FFE47A" transform="rotate(5 112 84)" />
       <rect x="46" y="20" width="120" height="132" rx="16" fill="#fff" stroke="#EDE4FF" strokeWidth="3" />
@@ -79,7 +79,7 @@ function DocCard({ doc, i, compact }: { doc: DocItem; i: number; compact?: boole
 /** Папка с листочками и облачком — иллюстрация к облачному хранилищу. */
 function CloudFolder({ className = "" }: { className?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 200 170" className={`pointer-events-none select-none ${className}`}>
+    <svg aria-hidden  viewBox="0 0 200 170" width="48" height="41" className={`pointer-events-none select-none ${className}`}>
       {/* облачко */}
       <path d="M118 52h52a17 17 0 0 0 2-34 23 23 0 0 0-43-2 15 15 0 0 0-11 36Z" fill="#fff" />
       <path d="M120 52h50a17 17 0 0 0 15-10c-5 4-11 6-17 6h-44c-6 0-11-2-14-6a15 15 0 0 0 10 10Z" fill="#ECE3FF" />
@@ -113,7 +113,7 @@ function CloudAccess({ compact }: { compact?: boolean }) {
       }`}
     >
       {/* волнистая подложка */}
-      <svg aria-hidden viewBox="0 0 400 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-10 w-full">
+      <svg aria-hidden  viewBox="0 0 400 60" width="48" height="7" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-10 w-full">
         <path d="M0 30c50-24 100-24 150 0s100 24 150 0 75-18 100-6v36H0Z" fill="#FFF7DA" />
       </svg>
       <Sparkle className={`absolute ${compact ? "left-4 top-4 size-4" : "left-6 top-6 size-5"} animate-twinkle`} color="#B49AF0" />

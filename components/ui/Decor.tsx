@@ -6,7 +6,7 @@ const base = "pointer-events-none select-none";
 
 export function Cloud({ className = "" }: P) {
   return (
-    <svg aria-hidden viewBox="0 0 120 64" className={`${base} ${className}`}>
+    <svg aria-hidden  viewBox="0 0 120 64" width="48" height="26" className={`${base} ${className}`}>
       <path
         d="M28 60h68a22 22 0 0 0 2-44A30 30 0 0 0 42 14 20 20 0 0 0 28 60Z"
         fill="#fff"
@@ -21,7 +21,7 @@ export function Cloud({ className = "" }: P) {
 
 export function Sun({ className = "", face = true }: P & { face?: boolean }) {
   return (
-    <svg aria-hidden viewBox="0 0 100 100" className={`${base} ${className}`}>
+    <svg aria-hidden  viewBox="0 0 100 100" width="48" height="48" className={`${base} ${className}`}>
       <g className="origin-center animate-spin-slow" style={{ transformBox: "fill-box" }}>
         {Array.from({ length: 12 }).map((_, i) => (
           <rect
@@ -53,7 +53,7 @@ export function Sun({ className = "", face = true }: P & { face?: boolean }) {
 
 export function Star({ className = "", color = "#FFD84D" }: P & { color?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 40 40" className={`${base} ${className}`}>
+    <svg aria-hidden  viewBox="0 0 40 40" width="48" height="48" className={`${base} ${className}`}>
       <path
         d="M20 2c1.6 0 2.4 6.6 4.3 9.5 2 2.9 9.8 3.4 10.3 5s-5.8 5.5-6.6 8.9c-.8 3.4 2.6 10.5 1.3 11.6s-7-4-9.3-4-8 5.1-9.3 4 2.1-8.2 1.3-11.6C11.2 22 4.9 18 5.4 16.5s8.3-2.1 10.3-5C17.6 8.6 18.4 2 20 2Z"
         fill={color}
@@ -65,7 +65,7 @@ export function Star({ className = "", color = "#FFD84D" }: P & { color?: string
 
 export function Sparkle({ className = "", color = "#fff" }: P & { color?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 24 24" className={`${base} ${className}`}>
+    <svg aria-hidden  viewBox="0 0 24 24" width="24" height="24" className={`${base} ${className}`}>
       <path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12Z" fill={color} />
     </svg>
   );
@@ -73,7 +73,7 @@ export function Sparkle({ className = "", color = "#fff" }: P & { color?: string
 
 export function Flower({ className = "", petal = "#C9B3F5", center = "#FFD84D" }: P & { petal?: string; center?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 60 60" className={`${base} ${className}`}>
+    <svg aria-hidden  viewBox="0 0 60 60" width="48" height="48" className={`${base} ${className}`}>
       {Array.from({ length: 6 }).map((_, i) => (
         <ellipse key={i} cx="30" cy="15" rx="9" ry="13" fill={petal} transform={`rotate(${i * 60} 30 30)`} />
       ))}
@@ -86,7 +86,7 @@ export function Flower({ className = "", petal = "#C9B3F5", center = "#FFD84D" }
 export function Rainbow({ className = "" }: P) {
   const colors = ["#B49AF0", "#FFC94D", "#FFD84D", "#CDB8F7", "#9C7BE3"];
   return (
-    <svg aria-hidden viewBox="0 0 200 104" className={`${base} ${className}`}>
+    <svg aria-hidden  viewBox="0 0 200 104" width="48" height="25" className={`${base} ${className}`}>
       {colors.map((c, i) => (
         <path
           key={c}
@@ -103,7 +103,7 @@ export function Rainbow({ className = "" }: P) {
 
 export function Wave({ className = "", fill = "#fff" }: P & { fill?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 1440 80" preserveAspectRatio="none" className={`${base} block w-full ${className}`}>
+    <svg aria-hidden  viewBox="0 0 1440 80" width="48" height="3" preserveAspectRatio="none" className={`${base} block w-full ${className}`}>
       <path d="M0 40c160-40 320-40 480 0s320 40 480 0 320-40 480 0v40H0Z" fill={fill} />
     </svg>
   );
@@ -111,7 +111,7 @@ export function Wave({ className = "", fill = "#fff" }: P & { fill?: string }) {
 
 export function Squiggle({ className = "", color = "#B49AF0" }: P & { color?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 120 20" className={`${base} ${className}`}>
+    <svg aria-hidden  viewBox="0 0 120 20" width="48" height="8" className={`${base} ${className}`}>
       <path d="M2 10q10-12 20 0t20 0 20 0 20 0 20 0 16 0" fill="none" stroke={color} strokeWidth="4" strokeLinecap="round" />
     </svg>
   );
@@ -119,7 +119,7 @@ export function Squiggle({ className = "", color = "#B49AF0" }: P & { color?: st
 
 export function Dots({ className = "", color = "#302347" }: P & { color?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 60 60" className={`${base} ${className}`}>
+    <svg aria-hidden  viewBox="0 0 60 60" width="48" height="48" className={`${base} ${className}`}>
       {Array.from({ length: 16 }).map((_, i) => (
         <circle key={i} cx={7 + (i % 4) * 15} cy={7 + Math.floor(i / 4) * 15} r="2.4" fill={color} opacity=".18" />
       ))}
@@ -130,7 +130,7 @@ export function Dots({ className = "", color = "#302347" }: P & { color?: string
 /** Иллюстрация-заглушка, если фото отсутствует или не загрузилось. */
 export function KindergartenIllustration({ className = "" }: P) {
   return (
-    <svg aria-hidden viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" className={`${base} ${className}`}>
+    <svg aria-hidden  viewBox="0 0 400 320" width="48" height="38" preserveAspectRatio="xMidYMid slice" className={`${base} ${className}`}>
       <rect width="400" height="320" fill="#EEE6FF" />
       <rect y="160" width="400" height="160" fill="#FFF6CC" />
       <path d="M40 190a160 160 0 0 1 320 0" fill="none" stroke="#F3E6FF" strokeWidth="14" />
@@ -166,7 +166,7 @@ export function KindergartenIllustration({ className = "" }: P) {
 
 export function Heart({ className = "", color = "#B49AF0" }: P & { color?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 32 30" className={`${base} ${className}`}>
+    <svg aria-hidden  viewBox="0 0 32 30" width="48" height="45" className={`${base} ${className}`}>
       <path d="M16 28S2 19.5 2 10.2C2 5.6 5.4 2 9.6 2c2.8 0 5 1.5 6.4 3.8C17.4 3.5 19.6 2 22.4 2 26.6 2 30 5.6 30 10.2 30 19.5 16 28 16 28Z" fill={color} />
       <ellipse cx="9" cy="9" rx="3" ry="2" fill="#fff" opacity=".55" transform="rotate(-30 9 9)" />
     </svg>
@@ -182,7 +182,7 @@ const BLOBS = [
 /** Мягкая «клякса» для фоновых подложек. */
 export function Blob({ className = "", color = "#EDE4FF", variant = 0 }: P & { color?: string; variant?: 0 | 1 | 2 }) {
   return (
-    <svg aria-hidden viewBox="0 0 500 460" preserveAspectRatio="none" className={`${base} ${className}`}>
+    <svg aria-hidden  viewBox="0 0 500 460" width="48" height="44" preserveAspectRatio="none" className={`${base} ${className}`}>
       <path d={BLOBS[variant]} fill={color} />
     </svg>
   );
@@ -191,7 +191,7 @@ export function Blob({ className = "", color = "#EDE4FF", variant = 0 }: P & { c
 /** Нижняя граница секции в виде облаков. */
 export function CloudEdge({ className = "", fill = "#fff", back }: P & { fill?: string; back?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 1440 90" preserveAspectRatio="none" className={`${base} block w-full ${className}`}>
+    <svg aria-hidden  viewBox="0 0 1440 90" width="48" height="3" preserveAspectRatio="none" className={`${base} block w-full ${className}`}>
       {back && (
         <path
           d="M0 50c40-30 100-30 130 0 30-36 110-40 150 0 40-30 110-30 150 4 36-34 120-38 160 0 44-30 110-28 150 6 34-36 118-36 160-2 40-30 116-30 150 4 30-30 110-34 150 0 40-26 100-26 140 0L1440 50V90H0Z"
@@ -212,7 +212,7 @@ export function Scallop({ className = "", fill = "#fff" }: P & { fill?: string }
   const w = 1440 / n;
   const d = `M0 40${Array.from({ length: n }, () => `a${w / 2} ${w / 2.4} 0 0 1 ${w} 0`).join("")}V60H0Z`;
   return (
-    <svg aria-hidden viewBox="0 0 1440 60" preserveAspectRatio="none" className={`${base} block w-full ${className}`}>
+    <svg aria-hidden  viewBox="0 0 1440 60" width="48" height="2" preserveAspectRatio="none" className={`${base} block w-full ${className}`}>
       <path d={d} fill={fill} />
     </svg>
   );
@@ -221,7 +221,7 @@ export function Scallop({ className = "", fill = "#fff" }: P & { fill?: string }
 /** Двухслойные холмы. */
 export function Hills({ className = "", fill = "#fff", back = "#EDE4FF" }: P & { fill?: string; back?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 1440 90" preserveAspectRatio="none" className={`${base} block w-full ${className}`}>
+    <svg aria-hidden  viewBox="0 0 1440 90" width="48" height="3" preserveAspectRatio="none" className={`${base} block w-full ${className}`}>
       <path d="M0 40C200 0 360 10 540 44S900 90 1100 40 1360 10 1440 26v64H0Z" fill={back} />
       <path d="M0 70C180 30 380 40 600 66S980 96 1180 58s220-24 260-10v42H0Z" fill={fill} />
     </svg>
@@ -233,7 +233,7 @@ export function Bunting({ className = "", count = 14 }: P & { count?: number }) 
   const colors = ["#7545CB", "#FFD84D", "#B49AF0", "#FFC94D", "#9C7BE3", "#FFE47A"];
   const step = 1000 / count;
   return (
-    <svg aria-hidden viewBox="0 0 1000 70" preserveAspectRatio="none" className={`${base} ${className}`}>
+    <svg aria-hidden  viewBox="0 0 1000 70" width="48" height="3" preserveAspectRatio="none" className={`${base} ${className}`}>
       <path d="M0 6Q500 46 1000 6" fill="none" stroke="#5B4D74" strokeOpacity=".35" strokeWidth="2" />
       {Array.from({ length: count }, (_, i) => {
         const x = step * i + step / 2;
@@ -248,7 +248,7 @@ export function Bunting({ className = "", count = 14 }: P & { count?: number }) 
 /** Плавная завитушка. */
 export function Swirl({ className = "", color = "#B49AF0" }: P & { color?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 220 80" className={`${base} ${className}`}>
+    <svg aria-hidden  viewBox="0 0 220 80" width="48" height="17" className={`${base} ${className}`}>
       <path
         d="M4 60c30-6 46-30 60-44 10-10 26-8 26 6s-20 20-26 8c-8-14 22-30 52-24s40 40 72 38 26-30 26-30"
         fill="none"
@@ -302,7 +302,7 @@ export function Sprinkles({ className = "", seed = 0 }: P & { seed?: number }) {
 /** Маркерная «кисточка» под выделенным словом. */
 export function Brush({ className = "", color = "#FFE47A" }: P & { color?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 200 24" preserveAspectRatio="none" className={`${base} ${className}`}>
+    <svg aria-hidden  viewBox="0 0 200 24" width="48" height="6" preserveAspectRatio="none" className={`${base} ${className}`}>
       <path d="M4 15c40-9 120-13 192-8 3 0 3 6 0 7-62 3-130 4-190 7-4 0-5-5-2-6Z" fill={color} />
     </svg>
   );

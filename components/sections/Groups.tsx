@@ -47,7 +47,7 @@ function CardDecor({ i }: { i: number }) {
   if (i === 2)
     return (
       <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
-        <svg viewBox="0 0 200 40" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-10 w-full">
+        <svg  viewBox="0 0 200 40" width="48" height="10" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-10 w-full">
           <path d="M0 20q25-18 50 0t50 0 50 0 50 0v20H0Z" fill="#fff" opacity=".45" />
         </svg>
       </span>

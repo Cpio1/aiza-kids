@@ -62,7 +62,7 @@ function DesktopNutrition() {
 
         <div className="relative mt-14 short:mt-8">
           {/* пунктирная «улыбка» соединяет четыре тарелки */}
-          <svg aria-hidden viewBox="0 0 1000 140" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-[10%] top-[40px] h-28 w-[80%] short:top-[30px]">
+          <svg aria-hidden  viewBox="0 0 1000 140" width="48" height="7" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-[10%] top-[40px] h-28 w-[80%] short:top-[30px]">
             <path d="M0 30Q500 170 1000 30" fill="none" stroke="#B49AF0" strokeWidth="4" strokeDasharray="2 14" strokeLinecap="round" />
           </svg>
           <ol className="relative grid grid-cols-4 gap-7">

@@ -59,6 +59,8 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -66,3 +68,31 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Проверка опубликованного сайта: стили должны реально загружаться.
+  # Если сайт собран с неверным BASE_PATH (например, /aiza-kids при своём домене),
+  # CSS отдаёт 404 и страница «разваливается» (огромное солнце и т. п.) — тогда запуск падает.
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check that CSS loads on the live site
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          url="${PAGE_URL%/}/"
+          origin=$(echo "$url" | sed -E 's#^(https?://[^/]+).*#\1#')
+          for i in 1 2 3 4 5 6; do
+            html=$(curl -fsSL "$url" || true)
+            css=$(echo "$html" | grep -oE 'href="[^"]+\.css"' | sed -E 's/^href="|"$//g' || true)
+            [ -n "$css" ] && break
+            echo "Сайт ещё не обновился, ждём…"; sleep 20
+          done
+          [ -n "$css" ] || { echo "::error::На странице $url не найден CSS"; exit 1; }
+          for c in $css; do
+            case "$c" in http*) full="$c" ;; /*) full="$origin$c" ;; *) full="$url$c" ;; esac
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L "$full")
+            echo "$full → $code"
+            [ "$code" = "200" ] || { echo "::error::CSS не загружается ($code): $full. Проверьте BASE_PATH и домен в Settings → Pages, затем перезапустите деплой."; exit 1; }
+          done

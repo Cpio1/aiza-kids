@@ -12,7 +12,7 @@ import { Responsive } from "../ui/Responsive";
  *  поэтому реальная карта открывается в 2GIS по поиску адреса. */
 function MapArt({ className = "" }: { className?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" className={`pointer-events-none ${className}`}>
+    <svg aria-hidden  viewBox="0 0 400 260" width="48" height="31" preserveAspectRatio="xMidYMid slice" className={`pointer-events-none ${className}`}>
       <rect width="400" height="260" fill="#F3EDFF" />
       <path d="M0 70q80 30 160 0t240 10v40q-120-20-240 10T0 110Z" fill="#DCCCFF" />
       <path d="M-10 200 410 150" stroke="#fff" strokeWidth="22" />

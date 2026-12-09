@@ -6,6 +6,15 @@
 /* Низкие экраны ноутбуков (1366×768, 1024×768): сжимаем вертикальные размеры. */
 @custom-variant short (@media (min-width: 1024px) and (max-height: 820px));
 
+/* У SVG есть атрибуты width/height — запасной размер на случай, если CSS не загрузился
+   (без них SVG растягивается на весь экран). Когда CSS есть, размер задают классы Tailwind,
+   а высота при одном лишь w-* считается по пропорциям viewBox. */
+@layer base {
+  svg[width][height] {
+    height: auto;
+  }
+}
+
 @theme {
   --color-ink: #302347;
   --color-ink-soft: #5B4D74;
